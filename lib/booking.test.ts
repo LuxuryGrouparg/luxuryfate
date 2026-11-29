@@ -38,3 +38,20 @@ test('fechas', () => {
   assert.equal(dowShort('2026-11-25'), 'mié');
   assert.equal(isSunday('2026-11-29'), true);
 });
+
+test('Google Calendar: un evento ocupado bloquea los turnos que pisa', async () => {
+  const { overlapsBusy } = await import('./server/gcal.ts');
+  const busy = [{ start: '2026-12-01T13:30:00Z', end: '2026-12-01T15:00:00Z' }]; // 10:30 a 12:00 en Argentina
+  assert.deepEqual(SLOTS.filter((t) => overlapsBusy('2026-12-01', t, busy)), ['10:00', '11:00']);
+  const allDay = [{ start: '2026-12-01T03:00:00Z', end: '2026-12-02T03:00:00Z' }];
+  assert.equal(SLOTS.filter((t) => overlapsBusy('2026-12-01', t, allDay)).length, 10);
+});
+
+test('Google Calendar: el JWT queda bien firmado', async () => {
+  const { generateKeyPairSync, verify } = await import('node:crypto');
+  const { signJwt } = await import('./server/gcal.ts');
+  const { privateKey, publicKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
+  const [h, c, s] = signJwt({ iss: 'x' }, privateKey.export({ type: 'pkcs8', format: 'pem' }) as string).split('.');
+  assert.ok(verify('RSA-SHA256', Buffer.from(`${h}.${c}`), publicKey, Buffer.from(s, 'base64url')));
+  assert.deepEqual(JSON.parse(Buffer.from(c, 'base64url').toString()), { iss: 'x' });
+});

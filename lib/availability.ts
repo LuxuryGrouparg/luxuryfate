@@ -1,5 +1,6 @@
 import { site } from '../config/site.ts';
 import { arNow, isSunday } from './dates.ts';
+import { googleBusy, overlapsBusy } from './server/gcal.ts';
 import { store } from './server/store.ts';
 
 export type Slot = { time: string; available: boolean };
@@ -15,20 +16,18 @@ export const SLOTS = Array.from(
 /** Cada reserva bloquea su hora completa. */
 export const lockKey = (date: string, time: string) => `lock:${date}:${time}`;
 
-/**
- * Horarios de un día: libres salvo que ya pasaron o que hay una reserva de la web en esa hora.
- * shortcut: los turnos tomados por fuera de la web no se ven; sumar acá la consulta a Google Calendar cuando se conecte.
- */
+/** Horarios de un día: libres salvo que ya pasaron, hay una reserva de la web o un evento "Ocupado" en Google Calendar. */
 export async function getAvailability(date: string): Promise<Slot[]> {
   if (isSunday(date)) return [];
 
   const now = arNow();
   const db = store();
+  const busy = await googleBusy(date);
   return Promise.all(
     SLOTS.map(async (time) => {
       const past = date < now.date || (date === now.date && time <= now.time);
-      const busy = await db.anyLocked([lockKey(date, time)]);
-      return { time, available: !past && !busy };
+      const taken = overlapsBusy(date, time, busy) || (await db.anyLocked([lockKey(date, time)]));
+      return { time, available: !past && !taken };
     }),
   );
 }

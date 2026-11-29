@@ -84,7 +84,18 @@ El `booking_id` llega en el webhook de automatización. Se puede llamar igual de
 
 ### Disponibilidad
 
-`lib/availability.ts` arma los turnos de 1 hora según `hours.opens` y `hours.closes` de `config/site.ts` (por defecto 10:00 a 19:00). Un turno se muestra ocupado solo si ya pasó o si hay una reserva hecha desde la web en esa hora. Los turnos que tomes por fuera de la web (por teléfono, en persona) todavía no se ven: para eso falta conectar un calendario, por ejemplo Google Calendar.
+`lib/availability.ts` arma los turnos de 1 hora según `hours.opens` y `hours.closes` de `config/site.ts` (por defecto 10:00 a 19:00). Un turno se muestra ocupado si ya pasó, si hay una reserva hecha desde la web o si en Google Calendar hay un evento **Ocupado** que lo pisa.
+
+### 4. Google Calendar
+
+La web consulta tu calendario cada vez que alguien abre la agenda, así que lo que marques ahí se ve al instante. Solo lee libre/ocupado: no ve los títulos ni los detalles de tus eventos.
+
+1. En [console.cloud.google.com](https://console.cloud.google.com): creá un proyecto y activá **Google Calendar API** (APIs y servicios → Biblioteca).
+2. APIs y servicios → Credenciales → **Crear credenciales → Cuenta de servicio**. Entrá a la cuenta creada → Claves → **Agregar clave → JSON**, y guardá el archivo.
+3. En Google Calendar: configuración del calendario → **Compartir con personas específicas** → agregá el `client_email` del JSON con el permiso **Ver solo libre/ocupado**.
+4. En Vercel → Settings → Environment Variables: `GOOGLE_CALENDAR_ID` con el ID del calendario y `GOOGLE_SERVICE_ACCOUNT_JSON` con el contenido completo del JSON. Después hacé Redeploy.
+
+Para bloquear un día entero, creá un evento de todo el día y cambiá **Disponible** por **Ocupado** (Google los crea como disponibles). Si Google no responde, la agenda sigue funcionando con las reservas de la web y el error queda en los logs de Vercel.
 
 ## Pruebas
 

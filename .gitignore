@@ -8,3 +8,6 @@ next-env.d.ts
 .vercel
 referencia/
 .claude/settings.local.json
+
+# Claves privadas (cuenta de servicio de Google, etc.)
+/secrets/
