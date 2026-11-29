@@ -22,21 +22,13 @@ Todo el contenido está en `config/site.ts`: servicios y precios, horarios, cobe
 
 ## Fotos
 
-Las fotos actuales son de stock de [Unsplash](https://unsplash.com/license): uso libre y gratuito, también comercial, sin obligación de dar crédito. Están en `public/images/`. Todas se muestran en blanco y negro (`filter: grayscale(1) contrast(1.05)`, clase `.bw`), así que podés subirlas en color.
+Las fotos de la galería son propias (la portada todavía es de stock) y están en `public/images/`. Se muestran en blanco y negro (`filter: grayscale(1) contrast(1.05)`, clase `.bw`), así que podés subirlas en color. El logo es la excepción: va en color.
 
-Para reemplazar una por una foto propia, guardala en `public/images/` con el mismo nombre de archivo. Si usás otro nombre, cambiá el `src` en `config/site.ts`. Si dejás un `src` vacío, se ve el placeholder del diseño.
-
-| Lugar | Archivo | Qué foto va | Foto actual (Unsplash) |
-|---|---|---|---|
-| Portada (también es la imagen al compartir en redes) | `hero.jpg` | Retrato masculino editorial, luz lateral. Horizontal, 2400 px de ancho | [IvQeAVeJULw](https://unsplash.com/photos/IvQeAVeJULw) |
-| Galería 1 (alta) | `gallery-5-perfil.jpg` | Retrato de perfil, corte terminado. Vertical | [-BecbFaSB9U](https://unsplash.com/photos/-BecbFaSB9U) |
-| Galería 2 | `gallery-1-manos.jpg` | Manos y navaja | [1VTQaaI0HP8](https://unsplash.com/photos/1VTQaaI0HP8) |
-| Galería 3 (alta) | `gallery-3-barba.jpg` | Perfilado de barba. Vertical | [fE42nRlBcG8](https://unsplash.com/photos/fE42nRlBcG8) |
-| Galería 4 | `gallery-2-terminacion.jpg` | Detalle de fade | [4k60yfGy7fU](https://unsplash.com/photos/4k60yfGy7fU) |
-| Galería 5 (a todo el ancho) | `gallery-6-afeitado.jpg` | Ideal: servicio en un living, luz de ventana. Horizontal | [Nh-A851W2ro](https://unsplash.com/photos/Nh-A851W2ro) |
-| Contacto | `contacto.jpg` | Ideal: grooming en una oficina o living elegante. Hoy es un living sin gente. Vertical | [gsZ5nKQI0EE](https://unsplash.com/photos/gsZ5nKQI0EE) |
-
-Las dos fotos marcadas como "ideal" son las primeras que conviene reemplazar por fotos propias: no hay fotos libres de un servicio a domicilio. `gallery-4-productos.jpg` quedó sin usar (el diseño nuevo tiene 5 fotos en la galería); para usarla, cambiá un `src` de la galería.
+| Lugar | Archivo | Nota |
+|---|---|---|
+| Portada (también es la imagen al compartir en redes) | `hero.jpg` | Foto de stock de [Unsplash](https://unsplash.com/photos/IvQeAVeJULw) (uso libre). Reemplazala por una propia horizontal de unos 2400 px guardándola con el mismo nombre. |
+| Galería | `corte-1.jpg` … `corte-4.jpg` | Verticales 3:4. Para sumar una, guardala en `public/images/` y agregala a `images.gallery`. |
+| Contacto | `logo.webp` | Logo de la marca, en color. |
 
 ## Reservas
 
@@ -92,7 +84,7 @@ El `booking_id` llega en el webhook de automatización. Se puede llamar igual de
 
 ### Disponibilidad
 
-`lib/availability.ts` arma los turnos de 1 hora según `hours.opens` y `hours.closes` de `config/site.ts` (por defecto 10:00 a 19:00). Los "ocupados" de base son de ejemplo (`mockBusy`); reemplazalos por la consulta a Google Calendar o Cal.com cuando conectes tu agenda. Las reservas de la web ya se descuentan solas.
+`lib/availability.ts` arma los turnos de 1 hora según `hours.opens` y `hours.closes` de `config/site.ts` (por defecto 10:00 a 19:00). Un turno se muestra ocupado solo si ya pasó o si hay una reserva hecha desde la web en esa hora. Los turnos que tomes por fuera de la web (por teléfono, en persona) todavía no se ven: para eso falta conectar un calendario, por ejemplo Google Calendar.
 
 ## Pruebas
 

@@ -100,23 +100,24 @@ export const site = {
   ],
 
   images: {
+    // Portada: foto de stock (Unsplash, uso libre). Reemplazala por una propia horizontal de ~2400 px cuando la tengas.
     hero: {
       src: '/images/hero.jpg',
-      alt: 'Afeitado con navaja en penumbra',
-      label: 'Foto B/N a pantalla completa: retrato masculino editorial, luz lateral',
+      alt: 'Corte con tijera en penumbra',
+      label: 'Foto a pantalla completa: corte terminado, horizontal',
     },
-    // Mosaico (app/page.tsx): 1 y 3 altas, 2 y 4 chicas, 5 horizontal a todo el ancho.
+    // Fotos verticales (3:4). Para sumar una, agregala acá y guardá el archivo en public/images/.
     gallery: [
-      { src: '/images/gallery-5-perfil.jpg', alt: 'Cliente de perfil en penumbra', label: 'Retrato de perfil, corte terminado' },
-      { src: '/images/gallery-1-manos.jpg', alt: 'Manos del barbero con navaja, cliente reclinado con toalla', label: 'Manos y navaja' },
-      { src: '/images/gallery-3-barba.jpg', alt: 'Perfilado de barba con navaja', label: 'Perfilado de barba' },
-      { src: '/images/gallery-2-terminacion.jpg', alt: 'Terminación de un corte con tijera', label: 'Detalle de fade' },
-      { src: '/images/gallery-6-afeitado.jpg', alt: 'Afeitado con toalla caliente', label: 'Horizontal: servicio en un living, luz de ventana' },
+      { src: '/images/corte-1.jpg', alt: 'Corte texturizado con flequillo, de perfil', label: 'Corte texturizado' },
+      { src: '/images/corte-2.jpg', alt: 'Corte con flequillo y fade bajo, de perfil', label: 'Flequillo y fade bajo' },
+      { src: '/images/corte-3.jpg', alt: 'Fade bajo con barba perfilada, de perfil', label: 'Fade y barba' },
+      { src: '/images/corte-4.jpg', alt: 'Terminación de la nuca, vista de espalda', label: 'Terminación de nuca' },
     ],
+    // Logo de la marca: va en color, junto a los datos de contacto.
     contact: {
-      src: '/images/contacto.jpg',
-      alt: 'Living elegante con sillón de cuero',
-      label: 'Foto B/N: grooming en una oficina o living elegante',
+      src: '/images/logo.webp',
+      alt: 'Logo de Luxury Fade Studio',
+      label: 'Logo de la marca',
     },
   } satisfies Record<string, SiteImage | SiteImage[]>,
 };

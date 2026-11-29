@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import BookingPanel from '@/components/BookingPanel';
 import Header from '@/components/Header';
 import { BookButton, InstagramIcon, Photo, Reveal } from '@/components/ui';
@@ -5,8 +6,6 @@ import { site, whatsappUrl } from '@/config/site';
 
 const contactLabel = 'lb mb-2 text-[10px] text-dim';
 const footLabel = 'lb mb-3 text-[10px] text-ivory';
-// Mosaico de la galería en desktop (mobile: 1 columna).
-const TILE = ['md:row-span-2', '', 'md:row-span-2', '', 'md:col-span-full aspect-[3/2] md:aspect-auto'];
 
 const perks = Object.values(site.promos)
   .filter((p) => p.active)
@@ -114,10 +113,10 @@ export default function Home() {
             </h2>
             <span className="lb text-dim">El arte de ser vos mismo</span>
           </div>
-          <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-3 md:auto-rows-[340px] md:grid-cols-3">
+          <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {site.images.gallery.map((img, i) => (
-              <Reveal key={img.label} delay={(i % 3) * 120} className={`aspect-[4/5] md:aspect-auto ${TILE[i] ?? ''}`}>
-                <Photo img={img} sizes={i === 4 ? '(min-width:768px) 1400px, 100vw' : '(min-width:768px) 33vw, 100vw'} className="h-full" />
+              <Reveal key={img.label} delay={(i % 4) * 120} className="aspect-[3/4]">
+                <Photo img={img} sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="h-full" />
               </Reveal>
             ))}
           </div>
@@ -126,11 +125,17 @@ export default function Home() {
         {/* Contacto */}
         <section id="contact" className="bg-contact">
           <div className="mx-auto flex max-w-[1400px] flex-wrap items-stretch">
-            <Photo
-              img={site.images.contact}
-              sizes="(min-width:1024px) 55vw, 100vw"
-              className="min-h-[420px] grow basis-[560px] md:min-h-[620px]"
-            />
+            {/* Logo en color: no pasa por el filtro blanco y negro de las fotos */}
+            <div className="flex min-h-[360px] grow basis-[560px] items-center justify-center bg-black p-10 md:min-h-[620px]">
+              <Image
+                src={site.images.contact.src}
+                alt={site.images.contact.alt}
+                width={1254}
+                height={1254}
+                sizes="(min-width:768px) 460px, 80vw"
+                className="h-auto w-full max-w-[460px]"
+              />
+            </div>
             <div className="flex grow basis-[380px] flex-col justify-center gap-[34px] px-4 py-20 md:px-14 md:py-[90px]">
               <span className="lb text-green-200">03 — Contacto</span>
               <h2 className="hx text-[clamp(48px,5vw,80px)] leading-[.9]">
